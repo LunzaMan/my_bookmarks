@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 
 import bookmarkRouter from "./routes/bookmarks.js";
 import folderRouter from "./routes/folders.js";
+import userRouter from "./routes/users.js";
 import { connectDB } from "./config/db.js";
 import errorHandler from "./middlewares/errorHandler.js";
 
@@ -14,8 +15,9 @@ connectDB();
 
 app.use(express.json());
 
-app.use("/bookmarks", bookmarkRouter);
-app.use("/folders", folderRouter);
+app.use("/api/bookmarks", bookmarkRouter);
+app.use("/api/folders", folderRouter);
+app.use("/api/users", userRouter);
 
 app.use(errorHandler);
 

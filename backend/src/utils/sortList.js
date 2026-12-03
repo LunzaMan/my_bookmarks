@@ -13,7 +13,15 @@ const alaphabeticalOrderList = {
 
 const modelList = ["bookmark", "folder"];
 
-export const sortList = (type, model) => {
+export const sortList = (req, model) => {
+  let type;
+
+  if (req.body && req.body.sortType) {
+    type = req.body.sortType;
+  } else {
+    return SortTypesList.lastModified;
+  }
+
   if (modelList.indexOf(model) == -1) throw new Error("InvalidModel");
 
   if (type == "alphabetical" || type == "descendingAlphabetical") {
@@ -29,7 +37,7 @@ export const sortList = (type, model) => {
   }
 
   if (!SortTypesList[type]) {
-    return SortTypesList[lastModified];
+    return SortTypesList.lastModified;
   }
 
   return SortTypesList[type];

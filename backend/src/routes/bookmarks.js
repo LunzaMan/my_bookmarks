@@ -7,18 +7,19 @@ import {
   getBookmarkById,
   BookmarkWithTag,
 } from "../controllers/bookmarksController.js";
+import auth from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", getBookmarks);
+router.get("/", auth, getBookmarks);
 
-router.post("/", newBookmark);
+router.post("/", auth, newBookmark);
 
 router
   .route("/:id")
-  .get(getBookmarkById)
-  .put(updateBookmark)
-  .delete(deleteBookmark);
+  .get(auth, getBookmarkById)
+  .put(auth, updateBookmark)
+  .delete(auth, deleteBookmark);
 
 router.get("/tags/:tag", BookmarkWithTag);
 export default router;

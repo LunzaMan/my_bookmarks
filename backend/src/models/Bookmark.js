@@ -2,6 +2,11 @@ import mongoose from "mongoose";
 
 const bookmarkSchema = new mongoose.Schema(
   {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      ref: "User",
+    },
     title: {
       type: String,
       maxLength: 100,
@@ -13,7 +18,7 @@ const bookmarkSchema = new mongoose.Schema(
     description: String,
     folder: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "folder",
+      ref: "Folder",
       default: null,
     },
     tags: {

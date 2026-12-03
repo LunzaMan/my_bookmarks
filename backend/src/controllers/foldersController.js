@@ -3,15 +3,14 @@ import { checkDuplicateFolder } from "../utils/checkDuplicate.js";
 import { sortList } from "../utils/sortList.js";
 
 export const getFolder = async (req, res) => {
-  const sort = sortList(req.body.sortType, "folder");
+  const sort = sortList(req, "folder");
   const folder = await Folder.find().sort(sort);
   res.status(200).json(folder);
 };
 
 export const createFolder = async (req, res) => {
   const { name, icon } = req.body;
-  console.log(name);
-  await checkDuplicateFolder(name);
+  await checkDuplicateFolder(name, _id);
   const folder = new Folder({ name, icon });
   await folder.save();
   res.status(201).json(folder);
@@ -25,7 +24,7 @@ export const getFolderById = async (req, res) => {
 
 export const updateFolder = async (req, res) => {
   const { name, icon } = req.body;
-  await checkDuplicateFolder(name);
+  await checkDuplicateFolder(name, _id);
   const folder = await Folder.findByIdAndUpdate(
     req.params.id,
     { name, icon },
@@ -41,4 +40,14 @@ export const deleteFolder = async (req, res) => {
   res.status(201).json({ message: "Folder Deleted Sucessfully" });
 
   res.status;
+};
+
+export const getFolderByName = async (req) => {
+  const { folder } = req.body;
+  if (!folder) {
+    return null;
+  }
+  const folderJson = await Folder.findOne({ name: folder });
+  const folderId = folderJson._id;
+  return folderId;
 };
