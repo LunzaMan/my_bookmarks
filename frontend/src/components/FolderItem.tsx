@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/item"
 import { Icon } from "lucide-react";
 
-const BookmarkItem = () => {
+const FolderItem = () => {
   return (
 
     <Item variant="outline"
@@ -24,4 +24,4 @@ const BookmarkItem = () => {
   )
 }
 
-export default BookmarkItem;
+export default FolderItem;

@@ -5,12 +5,11 @@ import {
   SidebarGroup,
   SidebarHeader,
 } from "@/components/ui/sidebar"
-import BookmarkNoteSwitcher from "./BookmarkNoteSwitcher";
+import BookmarkNoteSwitcher from "./bookmarkNoteSwitcher";
 import { Button } from "./ui/button";
 import { useContext } from "react";
 import { BookmarkNoteContext } from "@/contexts/BookmarkNoteContext";
-import BookmarkSection from "./bookmarkSection";
-import NoteSection from "./noteSection";
+import FolderSection from "./folderSection";
 
 const AppSidebar = () => {
 
@@ -26,6 +25,12 @@ const AppSidebar = () => {
 
       <SidebarContent>
 
+        <SidebarGroup className="flex items-center">
+          <div className="flex font-bold">
+            FOLDERS
+          </div>
+        </SidebarGroup>
+
         <SidebarGroup>
           <Button>All</Button>
         </SidebarGroup>
@@ -35,14 +40,12 @@ const AppSidebar = () => {
         </SidebarGroup>
 
         <SidebarGroup>
-
-          {activeSection == "bookmark" ? <BookmarkSection /> : <NoteSection />}
-
+          <FolderSection />
         </SidebarGroup>
 
       </SidebarContent>
 
-      <SidebarFooter className="flex items-center">
+      <SidebarFooter className="flex items-center ">
         <BookmarkNoteSwitcher />
       </SidebarFooter>
 

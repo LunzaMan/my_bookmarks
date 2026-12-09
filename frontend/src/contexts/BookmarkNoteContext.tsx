@@ -1,7 +1,7 @@
 import React, { Children, useContext, useState } from "react";
 
 
-export type SidebarSections = "bookmark" | "note";
+export type SidebarSections = "bookmark" | "note" | "all";
 
 export type BookmarkNoteContextType = {
   activeSidebarSection: SidebarSections,

@@ -3,12 +3,13 @@ import SearchBar from "@/components/searchBar";
 import AppSidebar from "@/components/sidebar";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { BookmarkNoteContext, type SidebarSections } from "@/contexts/BookmarkNoteContext";
+import BookmarksListPage from "@/pages/bookmarksListPage";
 import { useState } from "react";
 
 const MainLayout = () => {
 
 
-  const [activeSidebarSection, setActiveSidebarSection] = useState<SidebarSections>("bookmark");
+  const [activeSidebarSection, setActiveSidebarSection] = useState<SidebarSections>("all");
 
   return (
 
@@ -37,8 +38,9 @@ const MainLayout = () => {
 
           </header>
 
-          <main>
-            <h1>Hello</h1>
+          <main className="h-full">
+            {/* use router later */}
+            <BookmarksListPage />
           </main>
         </SidebarInset>
       </SidebarProvider>
