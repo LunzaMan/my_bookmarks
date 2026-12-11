@@ -19,7 +19,7 @@ const MainLayout = () => {
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset className="flex">
-          <header className="flex justify-between p-2 top-0 z-50 gap-2  bg-sidebar">
+          <header className="flex justify-between p-2  z-50 gap-2  bg-sidebar">
 
             {/* Left side */}
             <div className=" items-center">
@@ -38,10 +38,10 @@ const MainLayout = () => {
 
           </header>
 
-          <main className="h-full">
+          <div className="flex-1 p-4 overflow-auto ">
             {/* use router later */}
             <BookmarksListPage />
-          </main>
+          </div>
         </SidebarInset>
       </SidebarProvider>
     </BookmarkNoteContext.Provider>

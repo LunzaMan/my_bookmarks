@@ -1,4 +1,4 @@
-import React, { Children, useContext, useState } from "react";
+import React from "react";
 
 
 export type SidebarSections = "bookmark" | "note" | "all";

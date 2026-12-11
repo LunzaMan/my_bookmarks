@@ -14,6 +14,18 @@
   }
 }
 
+@utility pseudo-button {
+  @apply max-w-sm cursor-pointer transition-all duration-200  hover:shadow-md active:scale-[0.98];
+}
+
+@utility card-as-button {
+  @apply pseudo-button hover:bg-accent
+}
+
+@utility tags-as-button {
+  @apply pseudo-button hover:underline
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -127,7 +139,6 @@
 }
 
 /* #root { */
-/*   width: 1126px; */
 /*   max-width: 100%; */
 /*   margin: 0 auto; */
 /*   text-align: center; */
