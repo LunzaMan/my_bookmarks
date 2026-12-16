@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 
 const BookmarksListPage = () => {
 
+  const bookmarks = ['1', '2', '3', '4', '5'];
 
   const cardSelected = true
 
@@ -18,38 +19,9 @@ const BookmarksListPage = () => {
         cardSelected ? "w-1/2" : "w-full "
       )}>
 
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-
-
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-
-
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-
-
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
-        <ContentCard />
+        {bookmarks.map((index, item) => (
+          <ContentCard key={index} contentData={item} />
+        ))}
 
       </div>
 

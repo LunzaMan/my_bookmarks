@@ -10,14 +10,18 @@ import { Button } from "./ui/button";
 import { ButtonGroup } from "./ui/button-group";
 import Tag from "./tag";
 
-const ContentCard = () => {
+type ContentCardProp = {
+  contentData: Number,
+}
+
+const ContentCard = ({ contentData }: ContentCardProp) => {
 
   return (
     <Card
       className="card-as-button h-fit"
     >
       <CardHeader>
-        <CardTitle className="font-bold">Title Name</CardTitle>
+        <CardTitle className="font-bold">{contentData.toString()}</CardTitle>
 
         <CardDescription className="flex flex-col gap-1 my-2 px-1">
           <div className="flex gap-1 overflow-x-scroll no-scrollbar">

@@ -2,16 +2,15 @@ import { ItemGroup } from "./ui/item";
 import FolderItem from "./FolderItem";
 
 const FolderSection = () => {
+
+  const folder = ["a", "b", "c", "d", "e"]
   return (
-    <>
-      <ItemGroup>
-        <FolderItem />
-        <FolderItem />
-        <FolderItem />
-        <FolderItem />
-        <FolderItem />
-      </ItemGroup>
-    </>
+    <ItemGroup>
+      {folder.map((index, item) => (
+        <FolderItem key={index} folderData={item} />
+
+      ))}
+    </ItemGroup>
   )
 }
 

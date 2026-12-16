@@ -8,18 +8,20 @@ import {
 } from "@/components/ui/item"
 import { Icon } from "lucide-react";
 
-const FolderItem = () => {
+type FolderItemProp = {
+  folderData: string[],
+}
+
+const FolderItem = ({ folderData }: FolderItemProp) => {
   return (
 
-    <Item variant="outline"
-      size="sm"
-      render={<a href="#">
+    <Item variant="outline" size="sm" className="pseudo-button">
+      <ItemContent>
+        <ItemTitle>{folderData}</ItemTitle>
+      </ItemContent>
 
-        <ItemContent>
-          <ItemTitle>Bookmark 1</ItemTitle>
-        </ItemContent>
+    </Item>
 
-      </a>} />
 
   )
 }
