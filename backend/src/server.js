@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 
 import bookmarkRouter from "./routes/bookmarks.js";
 import folderRouter from "./routes/folders.js";
@@ -14,6 +15,8 @@ const app = express();
 connectDB();
 
 app.use(express.json());
+
+app.use(cookieParser());
 
 app.use("/api/bookmarks", bookmarkRouter);
 app.use("/api/folders", folderRouter);

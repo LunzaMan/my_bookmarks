@@ -6,6 +6,7 @@ import {
   checkIfUserExists,
 } from "../utils/checkDuplicate.js";
 import { generateJWT } from "../utils/generateJwt.js";
+import { cookieOptions } from "../constants/tokenCookieOptions.js";
 
 export const registerUser = async (req, res) => {
   const { username, email, password, role = "user" } = req.body;
@@ -35,11 +36,21 @@ export const loginUser = async (req, res) => {
 
   const token = generateJWT(user._id);
 
-  res.status(200).json({ token });
+  res
+    .status(200)
+    .cookie("token", token, cookieOptions)
+    .json({ message: "logged in" });
 };
 
 export const getUser = async (req, res) => {
   const user = await User.findById(req.user.id);
 
   res.status(201).json({ user });
+};
+
+export const logoutUser = async (_, res) => {
+  res
+    .clearCookie("token", cookieOptions)
+    .status(200)
+    .json({ message: "user is logged out" });
 };
