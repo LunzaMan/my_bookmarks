@@ -31,7 +31,7 @@ const MainLayout = () => {
               <SearchBar />
             </div>
 
-            {/* Right Side  */}
+            {/* Right Side */}
             <div className=" items-center">
               <ProfileButton />
             </div>

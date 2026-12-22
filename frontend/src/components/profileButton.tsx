@@ -37,6 +37,11 @@ const ProfileButton = () => {
             <Settings />
             Settings
           </DropdownMenuItem>
+
+          <DropdownMenuItem>
+            Logout
+          </DropdownMenuItem>
+
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
