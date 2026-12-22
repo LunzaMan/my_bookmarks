@@ -31,15 +31,15 @@ export const loginUser = async (req, res) => {
 
   const user = await User.findOne({ email });
 
-  if (!password || !bcrypt.compare(password, user.password))
-    throw new Error("incorrectPassword");
+  if (!password || !(await bcrypt.compare(password, user.password)))
+    throw new Error("IncorrectPassword");
 
   const token = generateJWT(user._id);
 
   res
     .status(200)
     .cookie("token", token, cookieOptions)
-    .json({ message: "logged in" });
+    .json({ username: user.username, email: user.email, role: user.role });
 };
 
 export const getUser = async (req, res) => {

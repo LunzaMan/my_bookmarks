@@ -21,6 +21,10 @@ const customErrorList = {
     status: 409,
     message: "Email not found",
   },
+  IncorrectPassword: {
+    status: 409,
+    message: "Incorrect Password",
+  },
   InvalidModel: {
     status: 500,
     message: "Invalid Model Error",
