@@ -1,0 +1,28 @@
+import { LogOutIcon } from "lucide-react";
+import { DropdownMenuItem } from "./ui/dropdown-menu";
+import { useLogoutUserMutation } from "@/features/auth/authApi";
+
+
+const LogoutMenuItem = () => {
+
+  const handleLogout = async () => {
+    const [logoutUser] = useLogoutUserMutation();
+
+    try {
+      await logoutUser({});
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  return (
+    <DropdownMenuItem onClick={() => {
+      console.log("pressed")
+      handleLogout()
+    }}>
+      <LogOutIcon />
+      Logout
+    </DropdownMenuItem>
+  )
+};
+
+export default LogoutMenuItem;

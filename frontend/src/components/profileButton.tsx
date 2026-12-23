@@ -4,20 +4,15 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { getSystemTheme, ThemeContext } from "@/contexts/ThemeContext"
-import { MonitorSmartphone, Moon, Settings, Sun, SunMoon } from "lucide-react"
-import { useContext } from "react"
+import DarkModeSubMenu from "./darkModeSubMenu";
+import { Settings } from "lucide-react";
+import LogoutMenuItem from "./logoutMenuItem";
 
 const ProfileButton = () => {
 
-  const themeContext = useContext(ThemeContext)
 
   return (
     <DropdownMenu>
@@ -38,42 +33,13 @@ const ProfileButton = () => {
             Settings
           </DropdownMenuItem>
 
-          <DropdownMenuItem>
-            Logout
-          </DropdownMenuItem>
-
+          <LogoutMenuItem />
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger>
-              <SunMoon />
-              Dark Mode
-            </DropdownMenuSubTrigger>
-
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem onClick={() => themeContext.setTheme("light")} >
-                  <Sun />
-                  Light
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => themeContext.setTheme("dark")}>
-                  <Moon />
-                  Dark
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => {
-                  const systemTheme = getSystemTheme()
-                  themeContext.setTheme(systemTheme)
-                }}>
-                  <MonitorSmartphone />
-                  Follow System
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-
-          </DropdownMenuSub>
+          <DarkModeSubMenu />
         </DropdownMenuGroup>
 
       </DropdownMenuContent>

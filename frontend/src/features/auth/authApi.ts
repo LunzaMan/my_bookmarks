@@ -22,7 +22,7 @@ export const authApi = api.injectEndpoints({
     }),
 
     getUser: builder.query({
-      query: (data) => ({
+      query: () => ({
         url: "users/profile",
         method: "GET",
       }),
