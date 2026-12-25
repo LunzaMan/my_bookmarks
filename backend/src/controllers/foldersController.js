@@ -10,7 +10,7 @@ export const getFolder = async (req, res) => {
 
 export const createFolder = async (req, res) => {
   const { name, icon } = req.body;
-  await checkDuplicateFolder(name, _id);
+  await checkDuplicateFolder(name, req.user._id);
   const folder = new Folder({ name, icon });
   await folder.save();
   res.status(201).json(folder);
@@ -24,7 +24,7 @@ export const getFolderById = async (req, res) => {
 
 export const updateFolder = async (req, res) => {
   const { name, icon } = req.body;
-  await checkDuplicateFolder(name, _id);
+  await checkDuplicateFolder(name, req.user._id);
   const folder = await Folder.findByIdAndUpdate(
     req.params.id,
     { name, icon },

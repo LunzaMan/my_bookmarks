@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 
 const auth = async (req, res, next) => {
   console.log("Auth is connected");
+
   if (!req.cookies.token) {
     throw new Error("NoToken");
   }
