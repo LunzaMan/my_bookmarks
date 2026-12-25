@@ -2,16 +2,17 @@ import { useLoginUserMutation } from "@/features/auth/authApi";
 import { Button } from "./ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/field";
 import { Input } from "./ui/input";
-import { useState } from "react";
 import { setCredentials } from "@/features/auth/authSlice";
 import type { User } from "@/types/User";
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router";
 
 
 const LoginForm = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const [loginUser, { isLoading, isError, error, isSuccess }] = useLoginUserMutation();
+  const [loginUser, { isLoading, isError, error }] = useLoginUserMutation();
 
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -33,15 +34,13 @@ const LoginForm = () => {
       }).unwrap()
 
       dispatch(setCredentials(user));
+
+
     } catch (err) {
       "data" in error ? console.log(error.data) : null;
     }
 
-    if (isSuccess) {
-      console.log("Impossible")
-    }
-
-
+    navigate("/home")
   }
 
   return (

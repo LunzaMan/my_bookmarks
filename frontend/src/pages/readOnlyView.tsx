@@ -1,14 +1,4 @@
 import Tag from "@/components/tag";
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator";
 
 
@@ -20,10 +10,10 @@ const ReadOnlyView = () => {
     <div className="bg-card p-4 my-4 min-h-screen">
 
       <h2 className="text-card-foreground">Title</h2>
-      <text className="text-secondary-foreground  ">Folder</text>
+      <p className="text-secondary-foreground  ">Folder</p>
       <Separator />
       <div className="flex gap-2 my-2">
-        <text>Tags: </text>
+        <p>Tags: </p>
         {tags.map((item, index) => (
           <Tag key={index} name={item} />
         ))}

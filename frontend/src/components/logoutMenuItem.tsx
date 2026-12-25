@@ -3,11 +3,13 @@ import { DropdownMenuItem } from "./ui/dropdown-menu";
 import { useLogoutUserMutation } from "@/features/auth/authApi";
 import { useDispatch } from "react-redux";
 import { logout } from "@/features/auth/authSlice";
+import { useNavigate } from "react-router";
 
 
 const LogoutMenuItem = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const [logoutUser, { isError, error }] = useLogoutUserMutation();
+  const [logoutUser, { isError, error, isSuccess }] = useLogoutUserMutation();
 
   const handleLogout = async () => {
 
@@ -19,10 +21,13 @@ const LogoutMenuItem = () => {
       console.log(err);
       isError ? error : null;
     }
+
+    if (isSuccess) {
+      navigate("/");
+    }
   }
   return (
     <DropdownMenuItem onClick={() => {
-      console.log("pressed")
       handleLogout()
     }}>
       <LogOutIcon />

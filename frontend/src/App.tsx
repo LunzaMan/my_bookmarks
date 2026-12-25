@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import MainLayout from "./layouts/mainLayout";
 import { getSystemTheme, ThemeContext, type resolvedTheme } from "./contexts/ThemeContext";
-import LoginPage from "./pages/loginPage";
 import { RouterProvider } from "react-router";
-import router from "./router";
+import router from "./routes/router";
 
 const App = () => {
 
