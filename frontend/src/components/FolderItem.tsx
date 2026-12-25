@@ -1,27 +1,21 @@
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item"
-import { Icon } from "lucide-react";
+import type { Folder } from "@/features/folder/folder.types";
+import { Field, FieldContent, FieldLabel, FieldTitle } from "./ui/field";
+import { RadioGroupItem } from "./ui/radio-group";
 
 type FolderItemProp = {
-  folderData: string[],
+  folder: Folder,
 }
 
-const FolderItem = ({ folderData }: FolderItemProp) => {
+const FolderItem = ({ folder }: FolderItemProp) => {
   return (
-
-    <Item variant="outline" size="sm" className="pseudo-button">
-      <ItemContent>
-        <ItemTitle>{folderData}</ItemTitle>
-      </ItemContent>
-
-    </Item>
-
+    <FieldLabel htmlFor={folder.name}>
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldTitle>{folder.name}</FieldTitle>
+        </FieldContent>
+        <RadioGroupItem className="sr-only" value={folder.name} id={folder.name} />
+      </Field>
+    </FieldLabel>
 
   )
 }
