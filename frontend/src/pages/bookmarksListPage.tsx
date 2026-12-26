@@ -2,13 +2,14 @@ import ContentCard from "@/components/contentCard";
 import { cn } from "cn";
 import DetailView from "./detailView";
 import { Separator } from "@/components/ui/separator";
+import { useGetBookmarksQuery } from "@/features/bookmark/bookmarkApi";
 
 
 const BookmarksListPage = () => {
 
-  const bookmarks = ['1', '2', '3', '4', '5'];
+  const { data, isLoading } = useGetBookmarksQuery();
 
-  const cardSelected = true
+  const cardSelected = false
 
   return (
     <div className="flex flex-row w-full  min-h-screen h-full overflow-hidden" >
@@ -19,9 +20,11 @@ const BookmarksListPage = () => {
         cardSelected ? "w-1/2" : "w-full "
       )}>
 
-        {bookmarks.map((index, item) => (
-          <ContentCard key={index} contentData={item} />
-        ))}
+        {!isLoading ?
+          data.map((item) => (
+            <ContentCard key={item.title} content={item} />
+          )) : null
+        }
 
       </div>
 

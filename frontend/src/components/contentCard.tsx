@@ -8,41 +8,39 @@ import {
 } from "@/components/ui/card"
 import { Button } from "./ui/button";
 import { ButtonGroup } from "./ui/button-group";
+import type { Bookmark } from "@/features/bookmark/bookmark.types";
 import Tag from "./tag";
 
 type ContentCardProp = {
-  contentData: Number,
+  content: Bookmark,
 }
 
-const ContentCard = ({ contentData }: ContentCardProp) => {
+const ContentCard = ({ content }: ContentCardProp) => {
 
   return (
     <Card
-      className="card-as-button h-fit"
+      className="card-as-button  h-[325px]" onClick={() => (console.log("Clicked"))}
     >
       <CardHeader>
-        <CardTitle className="font-bold">{contentData.toString()}</CardTitle>
+        <CardTitle className="font-bold">{content.title}</CardTitle>
 
         <CardDescription className="flex flex-col gap-1 my-2 px-1">
           <div className="flex gap-1 overflow-x-scroll no-scrollbar">
-            <Tag name="Featured" />
-            <Tag name="Featured" />
-            <Tag name="Featured" />
-            <Tag name="Featured" />
-            <Tag name="Featured" />
+            {Array.isArray(content.tags) && content.tags != null ?
+              content.tags.map((item) => (
+                <Tag key={item.name} name={item.name} />
+              )) : null
+            }
           </div>
 
           <div className="font-bold">
-            Folder: Folder Name
+            Folder: {content.folder}
           </div>
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="line-clamp-2">
-        <p>Card Content</p>
-        <p>Card Content</p>
-        <p>Card Content</p>
-        <p>Card Content</p>
+      <CardContent className="line-clamp-2 h-fit">
+        {content.description}
       </CardContent>
 
       <CardFooter className="flex-col items-stretch gap-2 w-full">

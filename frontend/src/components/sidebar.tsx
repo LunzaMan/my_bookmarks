@@ -32,14 +32,6 @@ const AppSidebar = () => {
         </SidebarGroup>
 
         <SidebarGroup>
-          <Button>All</Button>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <Button>Unsorted</Button>
-        </SidebarGroup>
-
-        <SidebarGroup>
           <FolderSection />
         </SidebarGroup>
 
